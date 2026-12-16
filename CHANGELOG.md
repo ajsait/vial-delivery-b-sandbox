@@ -1,5 +1,4 @@
 # Changelog
 
 - Initial checkout pricing.
-- Test a 4500-cent cart.
-- Restore the 5000-cent free-shipping threshold.
+- Restore free shipping for subtotals above 5,000 cents.
