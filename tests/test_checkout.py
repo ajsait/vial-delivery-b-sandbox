@@ -36,3 +36,9 @@ class MemberTest(unittest.TestCase):
     def test_discount_rounds_down_to_the_cent(self):  # AC-8
         with mock.patch.dict(PRICES, {"odd": 2001}):
             self.assertEqual(checkout([("odd", 1)], member=True)["discount"], 300)
+        with mock.patch.dict(PRICES, {"odd": 2005}):  # 300.75 must not round up
+            self.assertEqual(checkout([("odd", 1)], member=True)["discount"], 300)
+
+    def test_shipping_does_not_count_toward_threshold(self):  # AC-6
+        with mock.patch.dict(PRICES, {"odd": 1999}):
+            self.assertEqual(checkout([("odd", 1)], member=True)["discount"], 0)
