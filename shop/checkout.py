@@ -11,6 +11,7 @@ def checkout(cart):
     A cart holding at least one mug and one tee gets BUNDLE_DISCOUNT_CENTS
     off once. Shipping is decided on the pre-discount items subtotal.
     """
+    cart = list(cart)  # read twice below; accept one-shot iterables
     items = sum(PRICES[sku] * qty for sku, qty in cart)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
     skus_present = {sku for sku, qty in cart if qty >= 1}
