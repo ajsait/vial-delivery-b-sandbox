@@ -4,6 +4,9 @@ from shop.checkout import checkout
 
 
 class CheckoutTest(unittest.TestCase):
+    def test_baseball_cap_costs_1800_cents(self):
+        self.assertEqual(checkout([("cap", 1)])["items"], 1800)
+
     def test_small_cart_pays_shipping(self):
         self.assertEqual(checkout([("mug", 1)])["total"], 1695)
 
