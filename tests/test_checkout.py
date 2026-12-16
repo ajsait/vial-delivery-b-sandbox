@@ -11,10 +11,16 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MemberTest(unittest.TestCase):
     def test_member_discount_on_free_shipping_cart(self):
         self.assertEqual(checkout([("tee", 3)], member=True)["discount"], 750)
+
+    def test_member_discount_excludes_shipping(self):
+        receipt = checkout([("mug", 1)], member=True)
+        self.assertEqual(receipt["shipping"], 495)
+        self.assertEqual(receipt["discount"], 120)
+        self.assertEqual(receipt["total"], 1575)
+
+
+if __name__ == "__main__":
+    unittest.main()
