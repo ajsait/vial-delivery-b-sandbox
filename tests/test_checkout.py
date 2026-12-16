@@ -11,12 +11,14 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MemberTest(unittest.TestCase):
     def test_member_discount_excludes_shipping(self):
         r = checkout([("mug", 1)], member=True)
+        self.assertIs(type(r["discount"]), int)
+        self.assertIs(type(r["total"]), int)
         self.assertEqual(r["discount"], 120)
         self.assertEqual(r["total"], 1575)
+
+
+if __name__ == "__main__":
+    unittest.main()
