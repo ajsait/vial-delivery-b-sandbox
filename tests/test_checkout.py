@@ -8,6 +8,7 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("mug", 1)])["total"], 1695)
 
     def test_cart_at_free_shipping_threshold_ships_free(self):
+        """Requirement: Shipping is free from a 5000-cent subtotal."""
         self.assertEqual(checkout([("tee", 2)])["total"], 5000)
 
     def test_large_cart_ships_free(self):
