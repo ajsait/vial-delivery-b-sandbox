@@ -11,10 +11,6 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class BulkTest(unittest.TestCase):
     def test_bulk_discount(self):
         self.assertEqual(checkout([("mug", 4)])["bulk_discount"], 480)
@@ -26,3 +22,7 @@ class BulkTest(unittest.TestCase):
 
     def test_two_of_an_item_get_no_bulk_discount(self):
         self.assertEqual(checkout([("mug", 2)])["bulk_discount"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
