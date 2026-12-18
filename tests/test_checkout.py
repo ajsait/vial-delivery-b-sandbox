@@ -33,6 +33,7 @@ class MemberTest(unittest.TestCase):
         self.assertEqual(r["total"], 1695)
 
     def test_member_discount_rounds_down_to_the_cent(self):
-        with mock.patch.dict("shop.checkout.PRICES", {"odd": 1999, "odd2": 2001}):
+        with mock.patch.dict("shop.checkout.PRICES", {"odd": 1999, "odd2": 2001, "odd3": 2004}):
             self.assertEqual(checkout([("odd", 1)], member=True)["discount"], 0)
             self.assertEqual(checkout([("odd2", 1)], member=True)["discount"], 300)
+            self.assertEqual(checkout([("odd3", 1)], member=True)["discount"], 300)
