@@ -29,6 +29,11 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual(checkout([("mug", 1), ("tee", 0)])["discount"], 0)
         self.assertEqual(checkout([("mug", 0), ("tee", 1)])["discount"], 0)
 
+    def test_bundle_detected_in_one_shot_iterator(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(result["discount"], 300)
+        self.assertEqual(result["total"], 3895)
+
     def test_free_shipping_bundle_cart(self):
         self.assertEqual(
             checkout([("mug", 1), ("tee", 2)]),
