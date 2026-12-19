@@ -34,6 +34,16 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual(result["discount"], 300)
         self.assertEqual(result["total"], 3895)
 
+    def test_each_line_read_as_it_arrives(self):
+        def reused_line():
+            line = ["mug", 1]
+            yield line
+            line[0] = "tee"
+            yield line
+
+        result = checkout(reused_line())
+        self.assertEqual((result["items"], result["discount"]), (3700, 300))
+
     def test_free_shipping_bundle_cart(self):
         self.assertEqual(
             checkout([("mug", 1), ("tee", 2)]),
