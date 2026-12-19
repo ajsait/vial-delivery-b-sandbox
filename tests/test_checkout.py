@@ -31,6 +31,18 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual(result["discount"], 300)
         self.assertEqual(result["total"], 3895)
 
+    def test_bundle_discount_applies_when_iterator_reuses_a_row(self):
+        def rows():
+            row = ["mug", 1]
+            yield row
+            row[0] = "tee"
+            yield row
+
+        self.assertEqual(
+            checkout(rows()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_items_is_subtotal_before_discount_and_free_shipping_kept(self):
         self.assertEqual(
             checkout([("mug", 1), ("tee", 1), ("poster", 2)]),
