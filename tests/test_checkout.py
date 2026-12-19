@@ -21,9 +21,15 @@ class BundleDiscountTest(unittest.TestCase):
         )
 
     def test_discount_applies_once_per_cart(self):
+        self.assertEqual(checkout([("mug", 3), ("tee", 2)])["discount"], 300)
         result = checkout([("mug", 3), ("tee", 2), ("mug", 1)])
         self.assertEqual(result["discount"], 300)
         self.assertEqual(result["total"], 9800 + 0 - 300)
+
+    def test_bundle_discount_applies_to_one_pass_iterable_cart(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(result["discount"], 300)
+        self.assertEqual(result["total"], 3895)
 
     def test_items_is_subtotal_before_discount_and_free_shipping_kept(self):
         self.assertEqual(
@@ -44,6 +50,7 @@ class BundleDiscountTest(unittest.TestCase):
             "tee only": ([("tee", 3)], 7500, 0),
             "mug and poster": ([("mug", 1), ("poster", 1)], 2200, 495),
             "tee with zero mugs": ([("tee", 1), ("mug", 0)], 2500, 495),
+            "mug with zero tees": ([("mug", 1), ("tee", 0)], 1200, 495),
             "empty": ([], 0, 495),
         }
         for name, (cart, items, shipping) in cases.items():
