@@ -25,6 +25,19 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual(result["items"], 8600)
         self.assertEqual(result["total"], 8600 + 0 - 300)
 
+    def test_bundle_from_one_pass_iterable(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(result["discount"], 300)
+        self.assertEqual(result["total"], 3895)
+
+    def test_quantities_summed_across_lines(self):
+        self.assertEqual(
+            checkout([("mug", 1), ("tee", 1), ("mug", 0)])["discount"], 300
+        )
+        self.assertEqual(
+            checkout([("tee", 1), ("mug", 0), ("mug", 1)])["discount"], 300
+        )
+
     def test_shipping_decided_on_pre_discount_items(self):
         # No bundle cart at current prices has items in 5001..5300, so patch a
         # price: items 5100 ships free even though items - discount is 4800.
