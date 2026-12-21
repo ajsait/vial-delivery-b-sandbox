@@ -11,12 +11,23 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MemberTest(unittest.TestCase):
     def test_member_discount_excludes_shipping(self):
         r = checkout([("mug", 1)], member=True)
         self.assertEqual(r["discount"], 120)
         self.assertEqual(r["total"], 1575)
+
+    def test_member_discount_with_free_shipping(self):
+        r = checkout([("tee", 3)], member=True)
+        self.assertEqual(r["discount"], 750)
+        self.assertEqual(r["total"], 6750)
+
+    def test_amounts_are_integer_cents(self):
+        for member in (False, True):
+            r = checkout([("mug", 1), ("poster", 2)], member=member)
+            for key in ("items", "shipping", "discount", "total"):
+                self.assertIs(type(r[key]), int, f"{key} (member={member})")
+
+
+if __name__ == "__main__":
+    unittest.main()
