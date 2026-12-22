@@ -30,6 +30,18 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual(result["discount"], 300)
         self.assertEqual(result["total"], 3895)
 
+    def test_rows_priced_as_yielded(self):
+        def rows():
+            row = ["mug", 1]
+            yield row
+            row[:] = ["tee", 1]
+            yield row
+
+        self.assertEqual(
+            checkout(rows()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_quantities_summed_across_lines(self):
         self.assertEqual(
             checkout([("mug", 1), ("tee", 1), ("mug", 0)])["discount"], 300
@@ -58,6 +70,7 @@ class BundleDiscountTest(unittest.TestCase):
         cases = {
             (("mug", 1),): (1200, 495),
             (("tee", 3),): (7500, 0),
+            (("tee", 2),): (5000, 495),
             (("mug", 2), ("poster", 1)): (3400, 495),
             (("tee", 1), ("poster", 3)): (5500, 0),
             (("mug", 1), ("tee", 0)): (1200, 495),
