@@ -11,5 +11,19 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
 
+    def test_cart_of_exactly_5000_ships_free(self):
+        # tee x2 = 5000 cents: the free-shipping threshold is inclusive.
+        result = checkout([("tee", 2)])
+        self.assertEqual(result["items"], 5000)
+        self.assertEqual(result["shipping"], 0)
+        self.assertEqual(result["total"], 5000)
+
+    def test_cart_just_below_5000_pays_shipping(self):
+        # tee + mug = 3700 + poster = 4700 cents.
+        result = checkout([("tee", 1), ("mug", 1), ("poster", 1)])
+        self.assertEqual(result["items"], 4700)
+        self.assertEqual(result["shipping"], 495)
+
+
 if __name__ == "__main__":
     unittest.main()
