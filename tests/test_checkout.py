@@ -62,6 +62,18 @@ class BundleDiscountTest(unittest.TestCase):
             {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
+    def test_each_pair_is_read_as_it_arrives(self):
+        def reused_row():
+            row = ["mug", 1]
+            yield row
+            row[0] = "tee"
+            yield row
+
+        self.assertEqual(
+            checkout(reused_row()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

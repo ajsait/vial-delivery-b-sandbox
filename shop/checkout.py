@@ -7,10 +7,13 @@ BUNDLE_DISCOUNT_CENTS = 300
 
 def checkout(cart):
     """Price a cart of (sku, quantity) pairs. Returns amounts in cents."""
-    cart = list(cart)  # the cart is read twice; accept one-shot iterables
-    items = sum(PRICES[sku] * qty for sku, qty in cart)
+    items = 0
+    in_cart = set()
+    for sku, qty in cart:  # single pass: the cart may be a one-shot iterable
+        items += PRICES[sku] * qty
+        if qty >= 1:
+            in_cart.add(sku)
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
-    in_cart = {sku for sku, qty in cart if qty >= 1}
     bundle = all(sku in in_cart for sku in BUNDLE_SKUS)
     discount = BUNDLE_DISCOUNT_CENTS if bundle else 0
     return {
