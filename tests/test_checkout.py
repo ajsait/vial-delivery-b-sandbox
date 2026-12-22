@@ -39,6 +39,20 @@ class BundleDiscountTest(unittest.TestCase):
             result, {"items": 5100, "shipping": 0, "discount": 300, "total": 4800}
         )
 
+    def test_bundle_items_at_threshold_pays_shipping(self):
+        with mock.patch.dict(checkout_module.PRICES, {"mug": 2500}):
+            result = checkout([("mug", 1), ("tee", 1)])
+        self.assertEqual(
+            result, {"items": 5000, "shipping": 495, "discount": 300, "total": 5195}
+        )
+
+    def test_cart_can_be_a_one_shot_iterator(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(
+            result,
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_carts_without_bundle_unchanged(self):
         cases = {
             ((("mug", 1),)): {"items": 1200, "shipping": 495, "total": 1695},
