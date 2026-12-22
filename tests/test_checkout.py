@@ -39,6 +39,12 @@ class BundleDiscountTest(unittest.TestCase):
             {"items": 7500, "shipping": 0, "discount": 0, "total": 7500},
         )
 
+    def test_single_use_iterable_cart_gets_discount(self):
+        self.assertEqual(
+            checkout(iter([("mug", 1), ("tee", 1)])),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_shipping_decided_on_pre_discount_items(self):
         with mock.patch.dict(checkout_module.PRICES, {"poster": 1500}):
             self.assertEqual(
