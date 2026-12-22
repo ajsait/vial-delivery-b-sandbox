@@ -46,6 +46,18 @@ class BundleDiscountTest(unittest.TestCase):
             {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
+    def test_cart_may_reuse_a_mutable_line(self):
+        def lines():
+            line = ["mug", 1]
+            yield line
+            line[0] = "tee"
+            yield line
+
+        self.assertEqual(
+            checkout(lines()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_carts_without_bundle_are_unchanged(self):
         cases = {
             (): {"items": 0, "shipping": 495, "discount": 0, "total": 495},
