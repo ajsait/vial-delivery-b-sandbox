@@ -29,7 +29,7 @@ class CheckoutTest(unittest.TestCase):
                 self.assertEqual(checkout(cart)["discount"], 0)
 
     def test_shipping_is_decided_before_the_discount(self):
-        # No cart at current prices has items within 300 cents above the threshold.
+        # No bundle at current prices has items within 300 cents above the threshold.
         with patch.dict(PRICES, poster=1400):
             self.assertEqual(
                 checkout([("mug", 1), ("tee", 1), ("poster", 1)]),
