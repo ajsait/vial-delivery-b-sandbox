@@ -18,6 +18,18 @@ class BundleDiscountTest(unittest.TestCase):
             {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
+    def test_rows_are_read_as_they_are_yielded(self):
+        def reused_row_cart():
+            row = ["mug", 1]
+            yield row
+            row[:] = ["tee", 1]
+            yield row
+
+        self.assertEqual(
+            checkout(reused_row_cart()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_discount_applies_once_per_cart(self):
         result = checkout([("mug", 3), ("tee", 2), ("mug", 1)])
         self.assertEqual(result["discount"], 300)
