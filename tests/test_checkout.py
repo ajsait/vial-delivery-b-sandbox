@@ -26,7 +26,7 @@ class BundleDiscountTest(unittest.TestCase):
         self.assertEqual(result["total"], 8600 + 0 - 300)
 
     def test_shipping_decided_on_items_before_discount(self):
-        # No catalogue cart has items in 5001..5300, so raise the tee price.
+        # No catalogue bundle cart has items in 5001..5300, so raise the tee price.
         with mock.patch.dict(checkout_module.PRICES, {"tee": 3900}):
             result = checkout([("mug", 1), ("tee", 1)])
         self.assertEqual(
@@ -58,6 +58,11 @@ class BundleDiscountTest(unittest.TestCase):
                         "total": items + shipping,
                     },
                 )
+
+    def test_iterator_cart_keeps_discount(self):
+        result = checkout(iter([("mug", 1), ("tee", 1)]))
+        self.assertEqual(result["discount"], 300)
+        self.assertEqual(result["total"], 3895)
 
     def test_zero_quantity_does_not_count_towards_bundle(self):
         self.assertEqual(checkout([("mug", 1), ("tee", 0)])["discount"], 0)
