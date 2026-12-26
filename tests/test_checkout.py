@@ -50,8 +50,15 @@ class CheckoutTest(unittest.TestCase):
             {"items": 0, "shipping": 495, "discount": 0, "total": 495},
         )
 
-    def test_cart_can_be_an_iterator(self):
-        self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["total"], 3895)
+    def test_cart_is_read_in_one_pass(self):
+        def reused_row():
+            row = ["mug", 1]
+            yield row
+            row[0] = "tee"
+            yield row
+
+        self.assertEqual(checkout(reused_row())["total"], 3895)
+        self.assertEqual(checkout(iter([iter(("mug", 1)), iter(("tee", 1))]))["total"], 3895)
 
 
 if __name__ == "__main__":
