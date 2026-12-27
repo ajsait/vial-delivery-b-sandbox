@@ -6,8 +6,11 @@ BULK_FROM = 3
 
 def checkout(cart):
     """Price a cart of (sku, quantity) pairs. Returns amounts in cents."""
-    cart = list(cart)  # read twice below; an iterator would be empty the second time
-    items = sum(PRICES[sku] * qty for sku, qty in cart)
+    items = bulk = 0
+    for sku, qty in cart:
+        line = PRICES[sku] * qty
+        items += line
+        if qty >= BULK_FROM:
+            bulk += line // 10
     shipping = 0 if items > FREE_SHIPPING_FROM else SHIPPING_CENTS
-    bulk = sum(PRICES[sku] * qty // 10 for sku, qty in cart if qty >= BULK_FROM)
     return {"items": items, "bulk_discount": bulk, "shipping": shipping, "total": items - bulk + shipping}
