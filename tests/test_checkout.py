@@ -26,3 +26,6 @@ class BulkTest(unittest.TestCase):
 
     def test_no_bulk_discount_below_three(self):
         self.assertEqual(checkout([("mug", 2)])["bulk_discount"], 0)
+
+    def test_bulk_discount_for_iterator_cart(self):
+        self.assertEqual(checkout(iter([("mug", 3)]))["total"], 3735)
