@@ -29,3 +29,11 @@ class BulkTest(unittest.TestCase):
 
     def test_bulk_discount_when_cart_is_an_iterator(self):
         self.assertEqual(checkout(iter([("mug", 3)])), checkout([("mug", 3)]))
+
+    def test_bulk_discount_counts_an_item_across_lines(self):
+        split = checkout([("mug", 1), ("tee", 1), ("mug", 2)])
+        self.assertEqual(split["bulk_discount"], 360)
+        self.assertEqual(checkout([("mug", 3), ("mug", 1)]), checkout([("mug", 4)]))
+
+    def test_different_items_do_not_combine_for_bulk_discount(self):
+        self.assertEqual(checkout([("mug", 2), ("poster", 2)])["bulk_discount"], 0)
